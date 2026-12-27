@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="referrer" content="no-referrer" />
+    <title>What can a Plex token do?</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        font:
+          1rem/1.5 system-ui,
+          sans-serif;
+      }
+      body {
+        max-inline-size: 44rem;
+        margin: 2rem auto;
+        padding-inline: 1rem;
+      }
+      button,
+      input,
+      select {
+        min-block-size: 2.75rem;
+        padding-inline: 1rem;
+        font: inherit;
+      }
+      form {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: end;
+        gap: 1rem;
+        margin-block: 1rem;
+      }
+      label {
+        display: grid;
+      }
+      pre {
+        padding: 1rem;
+        border: 1px solid;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>What can a Plex token do?</h1>
+    <p>
+      This signs in to your Plex account, switches to a managed user, and looks
+      at what the token of that user is good for. It only reads, unless you tick
+      the box below. The tokens are gone once this page is closed.
+    </p>
+    <p>
+      You need a managed user who may only see your music. You can add one in
+      Plex under Settings, Users &amp; Sharing, for free.
+    </p>
+    <button id="sign-in" type="button">Sign in with Plex</button>
+    <form id="pick" hidden>
+      <label
+        >Managed user
+        <select id="user"></select
+      ></label>
+      <label>
+        PIN, if there is one
+        <input id="pin" inputmode="numeric" autocomplete="off" size="6" />
+      </label>
+      <p>
+        <input id="settings" type="checkbox" style="min-block-size: 0" />
+        <label for="settings" style="display: inline">
+          Also ask the server to save its settings as the managed user, without
+          naming any. It should refuse. If it doesn't, there's nothing in the
+          request that it could change.
+        </label>
+      </p>
+      <button type="submit">Check</button>
+    </form>
+    <h2>Report</h2>
+    <p>There are no names, addresses or tokens in it.</p>
+    <pre id="report" aria-live="polite">Nothing yet</pre>
+    <button id="copy" type="button" hidden>Copy the report</button>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

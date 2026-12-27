@@ -1,0 +1,55 @@
+{
+  "name": "@saeris/plexkit",
+  "version": "0.0.0",
+  "description": "A type-safe client for Plex Media Server and plex.tv, for Node.js and the browser",
+  "keywords": [
+    "api-client",
+    "media-server",
+    "music",
+    "plex",
+    "plex-media-server"
+  ],
+  "homepage": "https://github.com/Saeris/plexkit#readme",
+  "license": "MIT",
+  "author": "Drake Costa <drake@saeris.gg> (https://saeris.gg)",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Saeris/plexkit.git",
+    "directory": "packages/plexkit"
+  },
+  "files": [
+    "dist/**/*"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "imports": {
+    "#mocks": "./src/__mocks__/plexMock.ts"
+  },
+  "exports": {
+    ".": {
+      "@saeris/plexkit/source": "./src/index.ts",
+      "types": "./dist/index.d.mts",
+      "import": "./dist/index.mjs"
+    },
+    "./*": {
+      "@saeris/plexkit/source": "./src/*.ts",
+      "types": "./dist/*.d.mts",
+      "import": "./dist/*.mjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "msw": "catalog:",
+    "valibot": "catalog:"
+  },
+  "peerDependencies": {
+    "valibot": ">= 1.4.0"
+  }
+}

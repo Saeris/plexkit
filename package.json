@@ -1,29 +1,34 @@
 {
   "name": "plexkit",
-  "version": "0.1.0",
+  "version": "0.0.1",
   "private": true,
-  "type": "module",
-  "packageManager": "yarn@4.1.0",
+  "description": "A type-safe client for Plex Media Server and plex.tv, for Node.js and the browser",
+  "license": "MIT",
   "workspaces": [
     "packages/*"
   ],
+  "type": "module",
   "scripts": {
-    "build": "yarn workspaces foreach -A run build",
-    "test": "vitest",
-    "test:coverage": "vitest --coverage",
-    "lint": "eslint .",
-    "typecheck": "tsc --noEmit"
+    "ci": "vp check && vp test",
+    "build": "vp run -r build",
+    "check": "vp check",
+    "format": "vp check --fix",
+    "test": "vp test --fileParallelism",
+    "typecheck": "tsc --noEmit",
+    "access-check": "vp dev examples/access-check --port 5180 --strictPort"
   },
   "devDependencies": {
-    "@types/node": "^20.11.5",
-    "@typescript-eslint/eslint-plugin": "^6.19.0",
-    "@typescript-eslint/parser": "^6.19.0",
-    "@vitest/coverage-v8": "^1.2.1",
-    "eslint": "^8.56.0",
-    "msw": "^2.1.2",
-    "tsup": "^8.0.1",
-    "typescript": "^5.3.3",
-    "valibot": "^0.30.0",
-    "vitest": "^1.2.1"
+    "@saeris/configs": "1.6.1",
+    "@types/node": "catalog:",
+    "@varlock/bumpy": "catalog:",
+    "typescript": "catalog:",
+    "vite-plus": "catalog:"
+  },
+  "resolutions": {
+    "vite": "npm:@voidzero-dev/vite-plus-core@1.4.0"
+  },
+  "packageManager": "yarn@4.18.1",
+  "engines": {
+    "node": ">=22"
   }
 }
