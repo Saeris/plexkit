@@ -111,11 +111,11 @@ const signIn = async (): Promise<void> => {
     say(`Add a managed user in Plex first, and then reload this page.`);
     return;
   }
-  for (const { id, title, restricted } of others) {
+  for (const { uuid, title, restricted } of others) {
     users.add(
       new Option(
-        `${title ?? id}${restricted ? `` : ` (has an account)`}`,
-        String(id)
+        `${title ?? uuid}${restricted ? `` : ` (has an account)`}`,
+        uuid
       )
     );
   }
@@ -180,11 +180,13 @@ const checkMusic = async (session: PlexSession): Promise<void> => {
 };
 
 const run = async (): Promise<void> => {
-  const userId = Number(users.value);
+  const uuid = users.value;
   const mine = (await getResources({}, { session: owner })).filter(isServer);
+  // One line at a time, so that the report shows how far it got if Plex refuses one of these
+  say(`Servers you see: ${mine.length}`);
   const theirs = (
     await getResourcesAs(
-      { userId, ...(pin.value ? { pin: pin.value } : {}) },
+      { uuid, ...(pin.value ? { pin: pin.value } : {}) },
       { session: owner }
     )
   ).filter(isServer);
@@ -194,7 +196,7 @@ const run = async (): Promise<void> => {
   const own = mine.find(
     ({ clientIdentifier }) => clientIdentifier === server?.clientIdentifier
   );
-  say(`Servers: you see ${mine.length}, they see ${theirs.length}`);
+  say(`Servers they see: ${theirs.length}`);
   if (!server || !own) {
     say(`They can't see a server of yours, so there's nothing to check.`);
     return;

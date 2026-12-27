@@ -37,7 +37,7 @@ if (authToken) plex.setToken(authToken);
 const { users } = await getHomeUsers();
 const managed = users.find(({ restricted }) => restricted);
 if (!managed) throw new Error(`Add a managed user in Plex first`);
-const resources = await getResourcesAs({ userId: managed.id });
+const resources = await getResourcesAs({ uuid: managed.uuid });
 const [server] = resources.filter(isServer);
 plex.setServer(await findConnection(server));
 

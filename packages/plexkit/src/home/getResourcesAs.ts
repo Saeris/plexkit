@@ -6,8 +6,8 @@ import { getResources } from "../server/getResources.js";
 import type { Resource } from "../server/types/Resource.js";
 
 export const getResourcesAsSchema = v.object({
-  /** The `id` of a `HomeUser`. */
-  userId: v.number(),
+  /** The `uuid` of a `HomeUser`, and not their `id`, which Plex answers with a `404` to. */
+  uuid: v.string(),
   /** Their PIN, if they have one. */
   pin: v.exactOptional(v.string())
 });
@@ -15,7 +15,7 @@ export const getResourcesAsSchema = v.object({
 /**
  * ### List the servers that someone else in the Home can see
  *
- * **POST** `/home/users/{id}/switch`, then **GET** `/resources`
+ * **POST** `/home/users/{uuid}/switch`, then **GET** `/resources`
  *
  * This is the way to get at a server with less than all of its owner's rights. Plex has no tokens that can only read, but a managed user isn't the admin of any server, and only sees the libraries that they were given. The `accessToken` of a server in this list is theirs, so an app that keeps nothing else can't do more than they can.
  *
@@ -26,10 +26,10 @@ export const getResourcesAsSchema = v.object({
 export const getResourcesAs: Fetcher<
   typeof getResourcesAsSchema,
   Resource[]
-> = async ({ userId, pin }, { signal, session = plex } = {}) => {
+> = async ({ uuid, pin }, { signal, session = plex } = {}) => {
   const { authToken } = await request<{ authToken?: string | null }>(
     `account`,
-    `/home/users/${userId}/switch`,
+    `/home/users/${encodeURIComponent(uuid)}/switch`,
     { method: `POST`, params: { pin } },
     { signal, session }
   );

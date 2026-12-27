@@ -4,7 +4,7 @@ import { ACCOUNT_TOKEN, createSession, mockNetwork } from "#mocks";
 import { accountEndpoint } from "../../requests/PlexSession.js";
 import { getResourcesAs } from "../getResourcesAs.js";
 
-const SWITCH = `${accountEndpoint}home/users/7/switch`;
+const SWITCH = `${accountEndpoint}home/users/7b4af7a9/switch`;
 
 describe(`getResourcesAs`, () => {
   const network = mockNetwork();
@@ -24,7 +24,7 @@ describe(`getResourcesAs`, () => {
       })
     );
 
-    await getResourcesAs({ userId: 7, pin: `0042` }, { session });
+    await getResourcesAs({ uuid: `7b4af7a9`, pin: `0042` }, { session });
 
     expect(tokens).toStrictEqual([ACCOUNT_TOKEN, `switched`]);
   });
@@ -33,7 +33,7 @@ describe(`getResourcesAs`, () => {
     network.use(http.post(SWITCH, () => HttpResponse.json({})));
 
     await expect(
-      getResourcesAs({ userId: 7 }, { session: createSession() })
+      getResourcesAs({ uuid: `7b4af7a9` }, { session: createSession() })
     ).rejects.toThrow(`didn't switch`);
   });
 });

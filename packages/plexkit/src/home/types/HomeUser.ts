@@ -3,7 +3,8 @@ import { schema } from "../../validations/schema.js";
 
 const _homeUserSchema = v.object({
   id: v.number(),
-  uuid: v.optional(v.string()),
+  /** What to call them in a request. Plex answers with a `404` to their `id`. */
+  uuid: v.string(),
   /** What they're called. It's the only name that a managed user has. */
   title: v.optional(v.string()),
   username: v.nullish(v.string()),
