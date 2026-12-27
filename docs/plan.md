@@ -16,18 +16,25 @@ Goal: a client library for Plex Media Server and the parts of plex.tv that go wi
 | Types of answers  | Only fields that are used, most of them optional. Valibot ignores the rest.                                                           | Servers of many versions are around, and the docs don't say which fields can be missing.                   |
 | Signing in        | With a PIN and a token that stays valid, not with JWTs.                                                                               | Someone from Plex wrote on 2026-11-03 that media servers don't take JWTs yet.                              |
 
-## Not known yet
+## What a real server said (2026-12-27)
 
-`yarn access-check` answers these on a real server. Put what it says here.
+`yarn access-check`, with the Guest of a Plex Home on a server of version 1.43.6:
 
-- Whether a managed user is refused everything that's for the admin, and `/:/prefs` above all, which Plex's docs don't mark as such.
-- Whether a managed user can read files when the owner has downloads turned off.
-- Whether a managed user's server token is good for anything on plex.tv.
-- Whether it goes on working once the owner has signed out.
-- Whether a server's answers fit the types. They were written from Plex's docs, and have only been checked against made-up answers.
+- The `accessToken` of an owned server is the account's own token. The Guest's is another one.
+- The Guest is refused (`403`) what's for the admin: a library's settings, the server's plex.tv account, the addresses of other servers, and saving the server's settings. They can read those settings (`GET /:/prefs`), which Plex's docs don't mark as being for the admin either.
+- plex.tv refuses the Guest's server token (`401`).
+- The token goes on working after the owner has signed out.
+- Files can be read as a download, five at once. Without `download`, one of five came through, and the browser wasn't let near the other four answers. So ask for a download, and only try without if that's a `403`, one file at a time.
+- A list of songs comes a page at a time, with the `totalSize` of a very large library. Nobody should list all of one.
+
+Not known yet:
+
+- What happens when the owner has downloads turned off.
+- Whether the token of a server that someone else shared goes on working after signing out. It should, as the Guest's does.
+- Whether `search`, `getArtists`, `getAlbums` and `getAlbumTracks` answer as their types say. They were written from Plex's docs and other projects.
 
 ## Status
 
-- Done: session, requests, signing in and out, Home, finding a server, listing music, reading files, the access check.
-- Next: run the access check, then record a few real answers (without anything personal) to check the types against.
-- Later, when something needs it: albums and artists, playlists, search, films and series, and handing out delegation tokens.
+- Done: session, requests, signing in and out, Home, finding a server, listing and searching music, reading files, the access check.
+- Next: use it in the first app, and correct the types where a real server disagrees.
+- Later, when something needs it: playlists, films and series, and handing out delegation tokens.

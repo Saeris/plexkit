@@ -66,25 +66,27 @@ A request that Plex refuses throws a `PlexApiError` with its `status`. Answers a
 
 **A Plex token has no scopes.** There's none that can only read. Whoever has one can do all that its account can, and for the owner of a server that includes deleting files. In a browser, any script that runs in your page can get at what your page can get at. So make sure that there's not much to get:
 
-1. **Don't keep the owner's token.** As of 2026 plex.tv answers with the account's own token as the `accessToken` of a server that they own, according to other projects. Keeping "only the server's token" is no protection then.
+1. **Don't keep the owner's token.** plex.tv answers with the account's own token as the `accessToken` of a server that they own (seen on 2026-12-27). Keeping "only the server's token" is no protection then.
 2. **Use a managed user.** It's free to add one to a Plex Home, and to only let it see some libraries. A managed user isn't the admin of the server, so it's the server that says no, whatever your app does. `getResourcesAs` gets you their tokens for a server, and never hands out the one in between.
-3. **Sign out** the owner with `signOut` once you've found the server.
-4. In the browser, set a content security policy that only lets your own scripts run, and don't load any from others.
+3. **Check** with `isAdmin` before you keep a token, and don't if it says yes.
+4. **Sign out** the owner with `signOut` once you've found the server. The managed user's token goes on working.
+5. In the browser, set a content security policy that only lets your own scripts run, and don't load any from others.
 
 plexkit does its part: a token is only ever sent to the host that it's for, a path that leads elsewhere is refused, redirects aren't followed, addresses without HTTPS aren't tried unless you ask for it, and no error has a token or a query in it.
 
-What a managed user may still do is change things of their own, such as ratings and playlists. Plex's docs don't list everything that's refused, so check it on your own server: clone this repository and run `yarn access-check`.
+On a server of version 1.43.6, a managed user was refused the settings of a library, the server's account, the addresses of other servers, and saving the server's settings. Their token for the server was refused by plex.tv. They could read the server's settings, though, and Plex's docs don't rule out that they can change things of their own, such as ratings and playlists. To see for yourself, clone this repository and run `yarn access-check`.
 
 ## What's in it
 
-|         |                                                                              |
-| ------- | ---------------------------------------------------------------------------- |
-| Account | `createPin`, `getPin`, `authUrl`, `signOut`                                  |
-| Home    | `getHomeUsers`, `getResourcesAs`                                             |
-| Server  | `getResources`, `isServer`, `findConnection`, `getIdentity`, `getServerInfo` |
-| Library | `getSections`                                                                |
-| Music   | `getTracks`, `getTrack`                                                      |
-| Files   | `openPart`, `openStream`                                                     |
+|         |                                                                                         |
+| ------- | --------------------------------------------------------------------------------------- |
+| Account | `createPin`, `getPin`, `authUrl`, `signOut`                                             |
+| Home    | `getHomeUsers`, `getResourcesAs`                                                        |
+| Server  | `getResources`, `isServer`, `findConnection`, `isAdmin`, `getIdentity`, `getServerInfo` |
+| Library | `getSections`                                                                           |
+| Music   | `getArtists`, `getAlbums`, `getAlbumTracks`, `getTracks`, `getTrack`                    |
+| Search  | `search`                                                                                |
+| Files   | `openPart`, `openStream`                                                                |
 
 For anything else, `request(target, path, details, options)` sends any request in the same careful way. `signOut` and everything about the Home isn't documented by Plex, and could change.
 
