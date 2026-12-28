@@ -4,7 +4,13 @@ import { open } from "../requests/request.js";
 
 export const openStreamSchema = v.object({
   /** The `key` of a `Stream`. */
-  key: v.string()
+  key: v.string(),
+  /** What to turn subtitles into, such as `srt`. */
+  format: v.exactOptional(v.string()),
+  /** Such as `utf-8`, for subtitles. */
+  encoding: v.exactOptional(v.string()),
+  /** Whether to fit the times of subtitles to when people speak. */
+  autoAdjustSubtitle: v.exactOptional(v.boolean())
 });
 
 /**
@@ -13,6 +19,15 @@ export const openStreamSchema = v.object({
  * **GET** `/library/streams/{streamId}`
  */
 export const openStream: Fetcher<typeof openStreamSchema, Response> = async (
-  { key },
+  { key, format, encoding, autoAdjustSubtitle },
   options
-) => open(`server`, key, { headers: { Accept: `*/*` } }, options);
+) =>
+  open(
+    `server`,
+    key,
+    {
+      params: { format, encoding, autoAdjustSubtitle },
+      headers: { Accept: `*/*` }
+    },
+    options
+  );
