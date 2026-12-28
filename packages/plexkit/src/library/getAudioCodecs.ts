@@ -1,0 +1,29 @@
+import * as v from "valibot";
+import type { LibraryDirectories } from "./types/LibraryDirectory.js";
+import type { Fetcher } from "../requests/Fetcher.js";
+import { request } from "../requests/request.js";
+import { toSegment } from "../utils/toSegment.js";
+import { filtersSchema } from "../validations/filters.js";
+
+export const getAudioCodecsSchema = v.object({
+  /** The `key` of a `Section`. */
+  sectionId: v.string(),
+  /** Only those that match, such as `{ "show.title": "Firefly" }`. See {@link filtersSchema}. */
+  filters: v.exactOptional(filtersSchema)
+});
+
+/**
+ * ### [List the audio codecs in a library](https://developer.plex.tv/pms/#tag/Library/operation/librarySectionGetAudioCodecs)
+ *
+ * **GET** `/library/sections/{sectionId}/audioCodec`
+ */
+export const getAudioCodecs: Fetcher<
+  typeof getAudioCodecsSchema,
+  LibraryDirectories
+> = async ({ sectionId, filters }, options) =>
+  request(
+    `server`,
+    `/library/sections/${toSegment(sectionId)}/audioCodec`,
+    { params: { ...filters } },
+    options
+  );

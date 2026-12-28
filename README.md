@@ -8,11 +8,11 @@ A type-safe client for [Plex Media Server][pms] and plex.tv, with [Valibot][vali
 
 ---
 
-This repository holds [`@saeris/plexkit`][package]: signing in, finding a server and the quickest way to it, listing what's on it, and reading its files. It has no dependencies other than Valibot, and works in Node.js and in the browser. **Install and usage docs are in the [package README][package].**
+This repository holds [`@saeris/plexkit`][package]: signing in, finding a server and the quickest way to it, listing what's on it, reading its files, and the rest of the server's API. It has no dependencies other than Valibot, and works in Node.js and in the browser. **Install and usage docs are in the [package README][package].**
 
 ## 🤝 Contributing
 
-The project uses [Vite+][viteplus] and [Bumpy][bumpy] for releases. Start with [`docs/plan.md`][plan] and [`AGENTS.md`][agents].
+The project uses [Vite+][viteplus] and [Bumpy][bumpy] for releases. Start with [`docs/plan.md`][plan] and [`AGENTS.md`][agents]. [`docs/coverage.md`][coverage] says which of Plex's operations have a function.
 
 ```bash
 vp install           # install dependencies
@@ -34,6 +34,7 @@ Released under the [MIT license][license] © [Drake Costa][personal-website]. Pl
 [viteplus]: https://viteplus.dev/
 [bumpy]: https://bumpy.varlock.dev/
 [plan]: ./docs/plan.md
+[coverage]: ./docs/coverage.md
 [agents]: ./AGENTS.md
 [license]: ./LICENSE.md
 [personal-website]: https://saeris.gg
