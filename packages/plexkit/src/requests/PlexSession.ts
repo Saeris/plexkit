@@ -1,5 +1,5 @@
 import { sleep } from "../utils/sleep.js";
-import type { RequestMethod } from "./request.js";
+import type { RequestData, RequestMethod } from "./request.js";
 
 /** Where plex.tv answers for everything that has to do with accounts. Plex's docs use this host for all of their newer endpoints. */
 export const accountEndpoint = "https://clients.plex.tv/api/v2/" as const;
@@ -30,7 +30,7 @@ export type RequestTarget = `account` | `server`;
 /** What {@link PlexSession.fetch} needs to send one request. */
 export interface SessionRequest {
   readonly method: RequestMethod;
-  readonly body?: string | null;
+  readonly body?: RequestData | null;
   readonly headers?: Readonly<Record<string, string>>;
   readonly signal?: AbortSignal;
 }

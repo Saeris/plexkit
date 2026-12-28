@@ -8,6 +8,7 @@ export type {
 export { open, request, PlexApiError } from "./request.js";
 export type {
   RequestBody,
+  RequestData,
   RequestDetails,
   RequestMethod,
   RequestOptions
