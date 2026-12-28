@@ -23,7 +23,8 @@
   "type": "module",
   "sideEffects": false,
   "imports": {
-    "#mocks": "./src/__mocks__/plexMock.ts"
+    "#mocks": "./src/__mocks__/plexMock.ts",
+    "#mocks/openapi": "./src/__mocks__/openapi.ts"
   },
   "exports": {
     ".": {

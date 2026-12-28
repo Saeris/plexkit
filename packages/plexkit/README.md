@@ -78,16 +78,34 @@ On a server of version 1.43.6, a managed user was refused the settings of a libr
 
 ## What's in it
 
-|         |                                                                                         |
-| ------- | --------------------------------------------------------------------------------------- |
-| Account | `createPin`, `getPin`, `authUrl`, `signOut`                                             |
-| Home    | `getHomeUsers`, `getResourcesAs`                                                        |
-| Server  | `getResources`, `isServer`, `findConnection`, `isAdmin`, `getIdentity`, `getServerInfo` |
-| Library | `getSections`                                                                           |
-| Music   | `getArtists`, `getAlbums`, `getAlbumTracks`, `getTracks`, `getTrack`                    |
-| Search  | `search`                                                                                |
-| Files   | `openPart`, `openStream`                                                                |
+Everything in Plex's description of the media server's API, other than four operations that couldn't be used safely or at all from here. [`docs/coverage.md`](https://github.com/Saeris/plexkit/blob/main/docs/coverage.md) lists each one, with the function for it. Most were written from Plex's docs, and haven't been tried on a real server. If one doesn't answer as its type says, please open an issue.
+
+| For plex.tv |                                             |
+| ----------- | ------------------------------------------- |
+| Account     | `createPin`, `getPin`, `authUrl`, `signOut` |
+| Home        | `getHomeUsers`, `getResourcesAs`            |
+| Resources   | `getResources`, `isServer`                  |
+
+| For a media server |                                                                                                                              |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
+| Server             | Finding a connection, `isAdmin`, what it can do, its account, and its preferences, log, updates and butler tasks             |
+| Library            | Sections and what's in them, filters and sorts, tags, people, and scanning                                                   |
+| Metadata           | One item: what's related to it, editing and matching it, its pictures, markers and subtitles, and the agents that look it up |
+| Music              | `getArtists`, `getAlbums`, `getAlbumTracks`, `getTracks`, `getTrack`, with types for music only                              |
+| Lists              | Collections, playlists, play queues, and the hubs of a home screen                                                           |
+| Search             | `search`, `searchByVoice`                                                                                                    |
+| Files              | `openPart`, `openStream`, loudness, chapter images, converting while playing, and download queues                            |
+| Playing            | Who's playing what, the history, reporting progress, ratings, and marking as played                                          |
+| Live TV            | DVRs, tuners, the guide, sessions, and subscriptions                                                                         |
+| Events             | `openEvents`, and the activities that a server is busy with                                                                  |
 
 For anything else, `request(target, path, details, options)` sends any request in the same careful way. `signOut` and everything about the Home isn't documented by Plex, and could change.
+
+### Good to know
+
+- **Some of it can't be undone.** `deleteMetadata` deletes files from the disk, for one. What isn't easily put back has **Destructive** in its description, which your editor shows. The description also says what's only for the admin of the server.
+- **`filters`** take a media query. What to compare with goes at the end of the field: `getSectionItems({ sectionId, filters: { "year>>": 2000, genre: [1, 2] } })` finds what's from after 2000 and in either genre.
+- **Functions that begin with `open`** resolve to a `Response`, for a file or a stream. Read its body, or cancel it.
+- **What a server goes on working on**, such as a new guide, resolves to the `uuid` of an activity, if there's one. Look for it with `getActivities`.
 
 This project isn't made or endorsed by Plex. Plex has [terms of its own](https://www.plex.tv/about/privacy-legal/plex-terms-of-service/) for using its services.
