@@ -1,6 +1,6 @@
 {
   "name": "@saeris/plexkit",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "A type-safe client for Plex Media Server and plex.tv, for Node.js and the browser",
   "keywords": [
     "api-client",
